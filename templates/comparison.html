@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="comparison-container">
+    <h2><i class="fas fa-exchange-alt"></i> Compare Pollution Levels</h2>
+    <form method="POST" class="comparison-form">
+        <div class="select-container">
+            <select name="state1">
+                <option value="Delhi">Delhi</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Kolkata">Kolkata</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Bangalore">Bangalore</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Ahmedabad">Ahmedabad</option>
+                <option value="Pune">Pune</option>
+                <option value="Jaipur">Jaipur</option>
+                <option value="Lucknow">Lucknow</option>    
+                <option value="Indore">Indore</option>
+                <option value="Patna">Patna</option>
+                <option value="Bhopal">Bhopal</option>
+                <option value="Chandigarh">Chandigarh</option>
+                <option value="Varanasi">Varanasi</option>
+                <option value="Surat">Surat</option>
+                <option value="Nagpur">Nagpur</option>
+                <option value="Vadodara">Vadodara</option>
+                <option value="Coimbatore">Coimbatore</option>
+                <option value="Visakhapatnam">Visakhapatnam</option>
+                <option value="Gurgaon">Gurgaon</option>
+                <option value="Agra">Agra</option>
+                <option value="Kanpur">Kanpur</option>
+                <option value="Raipur">Raipur</option>
+                <option value="Mysore">Mysore</option>
+                <option value="Trivandrum">Trivandrum</option>
+                <option value="Ranchi">Ranchi</option>
+            </select>
+
+            <select name="state2">
+                <option value="Mumbai">Mumbai</option>
+                <option value="Kolkata">Kolkata</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Bangalore">Bangalore</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Ahmedabad">Ahmedabad</option>
+                <option value="Pune">Pune</option>
+                <option value="Jaipur">Jaipur</option>
+                <option value="Lucknow">Lucknow</option>
+                <option value="Indore">Indore</option>
+                <option value="Patna">Patna</option>
+                <option value="Bhopal">Bhopal</option>
+                <option value="Chandigarh">Chandigarh</option>
+                <option value="Varanasi">Varanasi</option>
+                <option value="Surat">Surat</option>
+                <option value="Nagpur">Nagpur</option>
+                <option value="Vadodara">Vadodara</option>
+                <option value="Coimbatore">Coimbatore</option>
+                <option value="Visakhapatnam">Visakhapatnam</option>
+                <option value="Gurgaon">Gurgaon</option>
+                <option value="Agra">Agra</option>
+                <option value="Kanpur">Kanpur</option>
+                <option value="Raipur">Raipur</option>
+                <option value="Mysore">Mysore</option>
+                <option value="Trivandrum">Trivandrum</option>
+                <option value="Ranchi">Ranchi</option>
+                <option value="Delhi">Delhi</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-compare"><i class="fas fa-chart-line"></i> Compare</button>
+    </form>
+
+    {% if data1 and data2 %}
+    <h3>Comparison: {{ state1 }} vs {{ state2 }}</h3>
+    <table class="comparison-table">
+        <thead>
+            <tr>
+                <th>Pollutant</th>
+                <th>{{ state1 }}</th>
+                <th>{{ state2 }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for key in data1.keys() %}
+            <tr>
+                <td>{{ key.upper() }}</td>
+                <td>{{ data1[key] }}</td>
+                <td>{{ data2[key] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Statement comparing CO levels -->
+    {% if data1['co'] < data2['co'] %}
+        <p class="aqi-comparison"> <strong>{{ state1 }}</strong> has better air quality compared to <strong>{{ state2 }}</strong> .</p>
+    {% elif data1['co'] > data2['co'] %}
+        <p class="aqi-comparison"> <strong>{{ state2 }}</strong> has better air quality compared to <strong>{{ state1 }}</strong>.</p>
+    {% else %}
+        <p class="aqi-comparison"> Both <strong>{{ state1 }}</strong> and <strong>{{ state2 }}</strong> have almost the same air quality .</p>
+    {% endif %}
+
+    <div class="comparison-graph">
+        <h4>Pollutant Comparison Graph</h4>
+        <img src="{{ url_for('static', filename='comparison_graph.png') }}" alt="Pollutant Graph">
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

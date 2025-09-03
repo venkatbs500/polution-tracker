@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="pollution-container">
+    <h2><i class="fas fa-smog"></i> Check Pollution Level</h2>
+    
+    <form method="POST" class="search-form">
+        <input type="text" name="city" placeholder="Enter city name" required>
+        <button type="submit"><i class="fas fa-search"></i> Search</button>
+    </form>
+
+    <!-- Map should always be visible -->
+    <div id="map"></div>
+
+    {% if data %}
+    <h3>Pollution Levels in {{ city }}</h3>
+
+    <table class="pollution-table">
+        <thead>
+            <tr>
+                <th>Pollutant</th>
+                <th>Level (µg/m³)</th>
+                <th>Threshold Range</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for key, value in data.items() %}
+            <tr>
+                <td>{{ key.upper() }}</td>
+                <td class="level-cell 
+                    {% if key == 'co' %}
+                        {% if value <= 9 %} safe {% elif value <= 15 %} moderate {% else %} hazardous {% endif %}
+                    {% elif key == 'no' or key == 'no2' %}
+                        {% if value <= 40 %} safe {% elif value <= 80 %} moderate {% else %} hazardous {% endif %}
+                    {% elif key == 'o3' %}
+                        {% if value <= 50 %} safe {% elif value <= 100 %} moderate {% else %} hazardous {% endif %}
+                    {% elif key == 'so2' %}
+                        {% if value <= 50 %} safe {% elif value <= 150 %} moderate {% else %} hazardous {% endif %}
+                    {% elif key == 'pm2_5' %}
+                        {% if value <= 35 %} safe {% elif value <= 75 %} moderate {% else %} hazardous {% endif %}
+                    {% elif key == 'pm10' %}
+                        {% if value <= 50 %} safe {% elif value <= 100 %} moderate {% else %} hazardous {% endif %}
+                    {% elif key == 'nh3' %}
+                        {% if value <= 25 %} safe {% elif value <= 50 %} moderate {% else %} hazardous {% endif %}
+                    {% else %} unknown {% endif %}
+                ">
+                    {{ value }}
+                </td>
+                <td>
+                    {% if key == 'co' %} 0-9 (Safe), 9-15 (Moderate), 15+ (Hazardous)
+                    {% elif key == 'no' or key == 'no2' %} 0-40 (Safe), 40-80 (Moderate), 80+ (Hazardous)
+                    {% elif key == 'o3' %} 0-50 (Safe), 50-100 (Moderate), 100+ (Hazardous)
+                    {% elif key == 'so2' %} 0-50 (Safe), 50-150 (Moderate), 150+ (Hazardous)
+                    {% elif key == 'pm2_5' %} 0-35 (Safe), 35-75 (Moderate), 75+ (Hazardous)
+                    {% elif key == 'pm10' %} 0-50 (Safe), 50-100 (Moderate), 100+ (Hazardous)
+                    {% elif key == 'nh3' %} 0-25 (Safe), 25-50 (Moderate), 50+ (Hazardous)
+                    {% else %} No threshold available {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <form action="/remedies" method="POST" class="remedies-form">
+        <input type="hidden" name="state" value="{{ city }}">
+        <button type="submit" class="btn-start"><i class="fas fa-leaf"></i> Show Remedies</button>
+    </form>
+    {% endif %}
+</div>
+
+<!-- Leaflet.js Map -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+
+<script>
+    function initMap() {
+                var cityLat = {{ city_lat if city_lat else 20.5937 }};
+                var cityLng = {{ city_lng if city_lng else 78.9629 }};
+                
+                // Adjust zoom level based on city input
+                var zoomLevel = {{ 12 if city_lat else 5 }};  // If a city is selected, zoom in; otherwise, show India-wide
+
+                var map = L.map('map').setView([cityLat, cityLng], zoomLevel);
+
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap contributors'
+                }).addTo(map);
+
+                L.marker([cityLat, cityLng]).addTo(map)
+                    .bindPopup('{{ city if city else "India" }}')
+                    .openPopup();
+            }
+
+document.addEventListener("DOMContentLoaded", initMap);
+
+</script>
+
+<style>
+    .pollution-container {
+        text-align: center;
+        max-width: 800px;
+        margin: auto;
+    }
+
+    .search-form {
+        margin-bottom: 20px;
+    }
+
+    .pollution-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    .pollution-table th, .pollution-table td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        text-align: center;
+    }
+
+    .level-cell.safe {
+        background-color: #90EE90;
+    }
+
+    .level-cell.moderate {
+        background-color: #FFD700;
+    }
+
+    .level-cell.hazardous {
+        background-color: #FF6347;
+        color: white;
+    }
+
+    .level-cell.unknown {
+        background-color: #D3D3D3;
+    }
+
+    .remedies-form {
+        margin-top: 20px;
+    }
+
+    #map {
+    width: 100%;
+    height: 300px;
+    margin-top: 20px;
+    border-radius: 8px;
+    max-width: 800px; /* Ensure it doesn't overflow */
+    position: relative; /* Prevents overlap */
+    z-index: 0;
+}
+
+    .btn-start {
+        background-color: #28a745;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 5px;
+    }
+
+    .btn-start:hover {
+        background-color: #218838;
+    }
+</style>
+
+{% endblock %}

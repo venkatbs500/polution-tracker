@@ -1,0 +1,473 @@
+/* General Styles */
+body {
+    background: linear-gradient(to bottom right, #0f172a, #1e293b);
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #2c3e50;
+    padding: 15px 30px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+}
+
+.navbar .logo img {
+    margin-right:5px;
+    height: 60px;
+    width: auto;
+    border-radius: 6px;
+    box-shadow: 0px 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+.navbar .logo h1 {
+    margin: 0;
+    font-size: 22px;
+    color: white;
+}
+
+.navbar .nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.navbar .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.navbar .nav-links a:hover {
+    background: #1abc9c;
+    color: #0f172a;
+    transform: scale(1.1);
+    box-shadow: 0px 4px 8px rgba(26, 188, 156, 0.4);
+}
+
+/* Landing Page */
+.landing {
+    text-align: center;
+    padding: 50px;
+    max-width: 900px;
+    margin: 50px auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    color: #2c3e50;
+}
+
+.landing h1, .landing h2 {
+    color: #1abc9c;
+}
+
+.landing p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Icons */
+.green-icon {
+    color: #1abc9c;
+    margin-right: 8px;
+}
+
+/* Button */
+.btn-start {
+    display: block;
+    margin: 30px auto;
+    padding: 12px 25px;
+    background-color: #1abc9c;
+    border: none;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    text-transform: uppercase;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-start i {
+    margin-right: 8px;
+}
+
+.btn-start:hover {
+    background-color: #16a085;
+    transform: scale(1.05);
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+    }
+
+    .navbar .logo {
+        margin-bottom: 10px;
+    }
+
+    .navbar .nav-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .navbar .nav-links a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 12px;
+    }
+
+    .landing {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .btn-start {
+        width: 80%;
+        text-align: center;
+    }
+}
+
+/* Pollution Container */
+.pollution-container {
+    max-width: 800px;
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0px 4px 8px rgba(255, 255, 255, 0.2);
+}
+
+/* Search Form */
+.search-form input {
+    padding: 10px;
+    width: 60%;
+    border: none;
+    border-radius: 6px;
+    margin-right: 10px;
+}
+
+.search-form button {
+    background-color: #1abc9c;
+    border: none;
+    padding: 10px 15px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.search-form button:hover {
+    background-color: #16a085;
+    transform: scale(1.05);
+}
+
+/* Map */
+#map {
+    height: 400px;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 6px rgba(255, 255, 255, 0.2);
+}
+
+/* Table */
+.pollution-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.pollution-table th, .pollution-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.pollution-table th {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: bold;
+}
+
+.pollution-table tr:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease-in-out;
+}
+
+/* Table Colors */
+.level.safe { background-color: #1abc9c; color: white; }
+.level.moderate { background-color: #f1c40f; color: black; }
+.level.hazardous { background-color: #e74c3c; color: white; }
+.level.unknown { background-color: gray; color: white; }
+
+
+
+/* Container */
+.main-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 75vh;
+}
+
+.container {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    max-width: 800px;
+    text-align: center;
+}
+
+/* Headings */
+.h1-remedies {
+    font-size: 24px;
+    color: #333;
+}
+
+.h1-remedies .state-name {
+    color: #007bff;
+    font-weight: bold;
+}
+
+.h2-remedies {
+    font-size: 20px;
+    color: #555;
+}
+
+.h3-remedies {
+    font-size: 18px;
+    color: #444;
+}
+
+/* Highlighted Text */
+.highlight {
+    font-weight: bold;
+    color: #d9534f;
+}
+
+/* List Styling */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    font-size: 16px;
+    color: #333;
+    padding: 5px 0;
+    display: flex;
+    align-items: center;
+}
+
+ul li i {
+    margin-right: 8px;
+    color: #28a745;
+}
+
+/* Button Styling */
+.button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 15px;
+    background-color: #1abc9c;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.button:hover {
+    background-color: #16a085;
+}
+
+/* Icons */
+.fas {
+    margin-right: 5px;
+}
+
+
+/* Comparison Page */
+
+/* Centering Select Dropdowns */
+.select-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; /* Adds spacing between dropdowns */
+    margin-top: 20px;
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+}
+
+/* Select Dropdown Styling */
+.select-container select {
+    width: 40%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2c3e50;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.select-container select:hover {
+    background-color: #34495e;
+}
+
+.select-container select:focus {
+    outline: none;
+    box-shadow: 0px 4px 6px rgba(26, 188, 156, 0.6);
+}
+
+/* Compare Button */
+.comparison-container h2{
+    align-items: center;
+    text-align: center;
+}
+.btn-compare {
+    display: block;
+    width: 40%;
+    margin: 20px auto;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #1abc9c;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn-compare i {
+    margin-right: 8px;
+}
+
+.btn-compare:hover {
+    background-color: #16a085;
+    transform: scale(1.05);
+    box-shadow: 0px 4px 8px rgba(26, 188, 156, 0.5);
+}
+
+/* Comparison Table */
+.comparison-table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0px 4px 6px rgba(255, 255, 255, 0.2);
+}
+
+.comparison-table th, .comparison-table td {
+    padding: 12px;
+    text-align: center;
+    font-size: 16px;
+    color: white;
+}
+
+.comparison-table thead {
+    background-color: #1abc9c;
+}
+
+.comparison-table tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.comparison-table tbody tr:hover {
+    background-color: rgba(26, 188, 156, 0.3);
+    transition: all 0.3s ease-in-out;
+}
+
+/* Comparison Graph */
+.comparison-graph {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(255, 255, 255, 0.2);
+}
+
+.comparison-graph h4 {
+    color: #1abc9c;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.comparison-graph img {
+    width: 80%;
+    max-width: 600px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 6px rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .select-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .select-container select {
+        width: 80%;
+    }
+
+    .btn-compare {
+        width: 80%;
+    }
+
+    .comparison-table th, .comparison-table td {
+        font-size: 14px;
+    }
+
+    .comparison-graph img {
+        width: 100%;
+    }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #2c3e50;
+    color: white;
+    margin-top: 20px;
+    font-size: 14px;
+}

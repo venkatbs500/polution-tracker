@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="landing">
+    <h1><i class="fas fa-smog green-icon"></i> Understanding Air Pollution</h1>
+    <p>
+        Air pollution is a critical environmental issue that affects millions of people worldwide. It is caused by the release of harmful substances such as 
+        <i class="fas fa-cloud green-icon"></i> particulate matter (PM), <i class="fas fa-industry green-icon"></i> nitrogen oxides (NOx), and 
+        <i class="fas fa-burn green-icon"></i> sulfur dioxide (SO2) into the atmosphere. These pollutants originate from various sources, including industrial emissions, 
+        vehicle exhaust, and agricultural activities.
+    </p>
+    
+    <p>
+        The impact of air pollution is far-reaching. It contributes to 
+        <i class="fas fa-lungs green-icon"></i> respiratory diseases such as asthma and lung infections, 
+        <i class="fas fa-temperature-high green-icon"></i> global warming, and 
+        <i class="fas fa-tree green-icon"></i> environmental degradation. It also leads to acid rain, which harms soil fertility and aquatic life.
+    </p>
+
+    <h2><i class="fas fa-chart-line green-icon"></i> Why It's Important to Monitor Air Pollution</h2>
+    <p>
+        Monitoring air quality is crucial for safeguarding public health. By tracking pollution levels, individuals can take proactive measures, such as 
+        <i class="fas fa-walking green-icon"></i> limiting outdoor activities on high-pollution days and 
+        <i class="fas fa-car green-icon"></i> reducing vehicle emissions.
+    </p>
+
+    <p>
+        Our platform provides up-to-date air quality information, helping you stay informed and take necessary precautions. 
+        <i class="fas fa-heartbeat green-icon"></i> Stay safe, stay healthy!
+    </p>
+
+    <button onclick="window.location.href='/pollution'" class="btn-start">
+        <i class="fas fa-search-location"></i> Check Pollution in Your City
+    </button>
+</div>
+{% endblock %}
